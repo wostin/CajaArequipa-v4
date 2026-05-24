@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables globales (espejo v3) ──────────────────────── */
+:root {
+  --ca-navy:   #0D2461;
+  --ca-blue:   #1A3A8F;
+  --ca-teal:   #00A896;
+  --ca-teal2:  #008F7A;
+  --ca-orange: #F97316;
+  --ca-gold:   #F4C430;
+  --bg:        #F4F6FB;
+  --bg2:       #EEF1F8;
+  --text1:     #0D1B3E;
+  --text2:     #374060;
+  --text3:     #7B84A3;
+  --border:    #DDE2F0;
+  --sh:        0 2px 12px rgba(13,36,97,.08);
+  --sh2:       0 8px 32px rgba(13,36,97,.14);
+  --r:         14px;
+  --r2:        20px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text1);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Tipografía ──────────────────────────────────────────── */
+.font-sora { font-family: 'Sora', sans-serif; }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  @apply bg-white rounded-xl2 border border-ca-border p-5;
+  box-shadow: var(--sh);
+}
+.card-hover {
+  @apply card transition-all duration-200;
+}
+.card-hover:hover {
+  box-shadow: var(--sh2);
+  transform: translateY(-2px);
+}
+
+/* ── Botones ─────────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+         rounded-xl font-semibold text-sm text-white transition-all duration-200
+         disabled:opacity-50 disabled:cursor-not-allowed;
+  background: var(--ca-teal);
+  box-shadow: 0 4px 14px rgba(0,168,150,.3);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--ca-teal2);
+  transform: translateY(-1px);
+}
+
+.btn-navy {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+         rounded-xl font-semibold text-sm text-white transition-all duration-200
+         disabled:opacity-50 disabled:cursor-not-allowed;
+  background: var(--ca-navy);
+}
+.btn-navy:hover:not(:disabled) { background: var(--ca-blue); }
+
+.btn-orange {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3
+         rounded-xl font-bold text-sm text-white transition-all duration-200;
+  background: var(--ca-orange);
+  box-shadow: 0 4px 14px rgba(249,115,22,.35);
+}
+.btn-orange:hover { background: #EA6C0A; transform: translateY(-1px); }
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+         rounded-xl font-semibold text-sm transition-all duration-200
+         disabled:opacity-50 disabled:cursor-not-allowed;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--text2);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ca-teal);
+  color: var(--ca-teal);
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+         rounded-xl font-semibold text-sm transition-all duration-200;
+  border: 1.5px solid var(--ca-navy);
+  color: var(--ca-navy);
+  background: transparent;
+}
+.btn-ghost:hover { background: var(--ca-navy); color: #fff; }
+
+/* ── Inputs ──────────────────────────────────────────────── */
+.input-field {
+  @apply w-full px-3.5 py-2.5 text-sm rounded-xl border
+         outline-none transition-all duration-200;
+  border-color: var(--border);
+  color: var(--text1);
+  background: #fff;
+}
+.input-field:focus {
+  border-color: var(--ca-teal);
+  box-shadow: 0 0 0 3px rgba(0,168,150,.12);
+}
+.input-field::placeholder { color: var(--text3); }
+
+/* ── Badges de segmento ──────────────────────────────────── */
+.badge-premier {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold;
+  background: #FEF9C3; color: #854D0E;
+}
+.badge-estandar {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold;
+  background: #E0E7FF; color: #3730A3;
+}
+.badge-basico {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold;
+  background: #DCFCE7; color: #15803D;
+}
+.badge-no-aplica {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold;
+  background: #F1F5F9; color: #64748B;
+}
+
+/* ── Score bar (gradient rojo→amarillo→verde) ────────────── */
+.score-bar-gradient {
+  background: linear-gradient(90deg,#EF4444,#FACC15,#22C55E);
+}
+
+/* ── Skeleton loader ─────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Cuenta cards (gradientes) ───────────────────────────── */
+.cuenta-corriente-card {
+  background: linear-gradient(135deg, var(--ca-navy) 0%, var(--ca-blue) 100%);
+}
+.cuenta-ahorro-card {
+  background: linear-gradient(135deg, var(--ca-teal) 0%, var(--ca-teal2) 100%);
+}
+.cuenta-usd-card {
+  background: linear-gradient(135deg, #6B21A8 0%, #7C3AED 100%);
+}
+
+/* ── Banner preaprobado ──────────────────────────────────── */
+.preap-banner {
+  background: linear-gradient(135deg, var(--ca-teal), var(--ca-teal2));
+  box-shadow: 0 8px 28px rgba(0,168,150,.3);
+}
+
+/* ── Topbar (landing) ────────────────────────────────────── */
+.topbar-landing {
+  background: var(--ca-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 32px;
+  font-size: 12.5px;
+}
+
+/* ── Sidebar app ─────────────────────────────────────────── */
+.sb-item-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 36px;
+  background: var(--ca-teal);
+  border-radius: 0 3px 3px 0;
+}
+
+/* ── Section tag (landing) ───────────────────────────────── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg2);
+  color: var(--ca-teal);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: 5px 12px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+/* ── Cookie bar ──────────────────────────────────────────── */
+.cookie-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--ca-navy);
+  padding: 14px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 999; font-size: 13px; gap: 14px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.2);
+}
+
+/* ── Tabla movimientos ───────────────────────────────────── */
+.mov-row {
+  display: grid;
+  grid-template-columns: 95px 1fr 90px 100px;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--bg2);
+  align-items: center;
+  transition: background .15s;
+  cursor: default;
+}
+.mov-row:hover { background: var(--bg); }
+.mov-row:last-child { border-bottom: none; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .card { @apply p-4; }
+}
